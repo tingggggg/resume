@@ -35,6 +35,9 @@ jobs:
           sed -i "s/__VERSION__/${GITHUB_SHA::7}/g" _site/index.html
           cp resume.pdf _site/resume.pdf
           cp resume.pdf "_site/Syun-Ting_Lee_Resume.pdf"
+          # Link-preview image: top of page 1 at 150 dpi (A4 = 1240 px wide), cropped to 1.91:1
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pdftoppm -png -r 150 -f 1 -l 1 -x 0 -y 0 -W 1240 -H 649 -singlefile resume.pdf _site/og
 
       - name: Upload PDF as build artifact
         uses: actions/upload-artifact@v4
